@@ -13,8 +13,8 @@ export default function Contact() {
 
         <Reveal delay={100}>
           <p className="mt-5 max-w-xl text-lg text-muted">
-            Open to Data Science and Machine Learning internships. Reach out directly —
-            I usually reply within a day.
+            Open to AI Engineering, Generative AI, and Machine Learning
+            internships. Reach out directly — I usually reply within a day.
           </p>
         </Reveal>
 
@@ -27,23 +27,38 @@ export default function Contact() {
               {profile.email}
             </a>
             <a
-              href={`tel:${profile.phone}`}
+              href={`${import.meta.env.BASE_URL}resume.pdf`}
+              download="Ashvini_Kumar_Gautam_Resume.pdf"
+              className="rounded-full border border-teal/50 px-6 py-3 text-sm text-teal transition-colors hover:border-teal hover:bg-teal/10"
+            >
+              Download Resume ↓
+            </a>
+            <a
+              href={`tel:${profile.phone.replace(/-/g, '')}`}
               className="rounded-full border border-line px-6 py-3 text-sm text-paper transition-colors hover:border-teal/60"
             >
               {profile.phone}
             </a>
-            <a
-              href={profile.linkedin}
-              className="rounded-full border border-line px-6 py-3 text-sm text-paper transition-colors hover:border-teal/60"
-            >
-              LinkedIn
-            </a>
-            <a
-              href={profile.github}
-              className="rounded-full border border-line px-6 py-3 text-sm text-paper transition-colors hover:border-teal/60"
-            >
-              GitHub
-            </a>
+            {profile.linkedin && (
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-line px-6 py-3 text-sm text-paper transition-colors hover:border-teal/60"
+              >
+                LinkedIn
+              </a>
+            )}
+            {profile.github && (
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-line px-6 py-3 text-sm text-paper transition-colors hover:border-teal/60"
+              >
+                GitHub
+              </a>
+            )}
           </div>
         </Reveal>
       </div>

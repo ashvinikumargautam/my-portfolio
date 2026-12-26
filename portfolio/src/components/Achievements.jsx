@@ -3,34 +3,31 @@ import Reveal from './Reveal'
 
 export default function Achievements() {
   return (
-    <section id="achievements" className="relative px-6 py-20 md:py-28">
+    <section id="achievements" className="px-6 py-28">
       <div className="mx-auto max-w-content">
         <Reveal>
-          <h2 className="font-mono text-3xl md:text-4xl tracking-tight text-paper">
+          <h2 className="font-display text-4xl text-paper md:text-5xl">
             Achievements
           </h2>
         </Reveal>
 
-        <div className="mt-10 flex flex-col gap-5">
-          {achievements.map((item) => (
-            <Reveal key={item.name}>
-              <article className="group relative overflow-hidden rounded-xl border border-line bg-paper/[0.03] p-6 transition-colors hover:border-amber/60">
+        <div className="mt-12 flex flex-col gap-5">
+          {achievements.map((item, i) => (
+            <Reveal key={item.name} delay={i * 80}>
+              <article className="data-card relative overflow-hidden rounded-2xl p-6 md:p-7">
                 <span
-                  className="absolute inset-y-0 left-0 w-px bg-amber/60"
+                  className="absolute inset-y-0 left-0 w-1 bg-amber/70"
                   aria-hidden="true"
                 />
 
-                <h3 className="font-body text-lg text-paper leading-snug">
-                  {item.name}
-                </h3>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="font-display text-lg leading-snug text-paper md:text-xl">
+                    {item.name}
+                  </h3>
+                  <span className="font-mono text-xs text-amber">{item.year}</span>
+                </div>
 
-                <p className="mt-2 font-body text-sm text-muted">
-                  {item.detail}
-                </p>
-
-                <span className="mt-4 inline-block font-mono text-xs tracking-wide text-amber">
-                  {item.year}
-                </span>
+                <p className="mt-2 text-sm text-muted">{item.detail}</p>
               </article>
             </Reveal>
           ))}

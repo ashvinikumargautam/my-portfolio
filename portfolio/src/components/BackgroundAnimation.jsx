@@ -11,8 +11,15 @@ export default function BackgroundAnimation() {
 
   useEffect(() => {
     const canvas = canvasRef.current
+    if (!canvas) return
     const ctx = canvas.getContext('2d')
-    let width, height, nodes, rafId
+    if (!ctx) return
+
+    let width = 0
+    let height = 0
+    let prevWidth = 0
+    let nodes = []
+    let rafId = 0
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     const DPR = Math.min(window.devicePixelRatio || 1, 2)
@@ -29,6 +36,7 @@ export default function BackgroundAnimation() {
 
     function init() {
       resize()
+      prevWidth = width
       const count = Math.max(28, Math.min(NODE_COUNT_BASE, Math.floor((width * height) / 18000)))
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * width,
@@ -39,15 +47,8 @@ export default function BackgroundAnimation() {
       }))
     }
 
-    function step() {
+    function draw() {
       ctx.clearRect(0, 0, width, height)
-
-      for (const n of nodes) {
-        n.x += n.vx
-        n.y += n.vy
-        if (n.x < 0 || n.x > width) n.vx *= -1
-        if (n.y < 0 || n.y > height) n.vy *= -1
-      }
 
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
@@ -74,7 +75,16 @@ export default function BackgroundAnimation() {
         ctx.fillStyle = 'rgba(242, 184, 75, 0.45)'
         ctx.fill()
       }
+    }
 
+    function step() {
+      for (const n of nodes) {
+        n.x += n.vx
+        n.y += n.vy
+        if (n.x < 0 || n.x > width) n.vx *= -1
+        if (n.y < 0 || n.y > height) n.vy *= -1
+      }
+      draw()
       rafId = requestAnimationFrame(step)
     }
 
@@ -83,14 +93,25 @@ export default function BackgroundAnimation() {
       rafId = requestAnimationFrame(step)
     } else {
       // Draw a single static frame for reduced-motion users
-      step()
-      cancelAnimationFrame(rafId)
+      draw()
     }
 
-    const onResize = () => init()
+    const onResize = () => {
+      const nextWidth = canvas.offsetWidth
+      if (nextWidth !== prevWidth) {
+        init()
+      } else {
+        resize()
+        for (const n of nodes) {
+          n.y = Math.min(n.y, height)
+        }
+      }
+      if (prefersReduced) draw()
+    }
+
     window.addEventListener('resize', onResize)
     return () => {
-      cancelAnimationFrame(rafId)
+      if (rafId) cancelAnimationFrame(rafId)
       window.removeEventListener('resize', onResize)
     }
   }, [])

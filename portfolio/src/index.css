@@ -62,6 +62,33 @@ body {
   transform: translateY(-4px);
 }
 
+/* Multi-stop rainbow gradients (Tailwind v3 only supports a single via-* stop) */
+.rainbow-text {
+  background-image: linear-gradient(
+    to right,
+    #ef4444,
+    #fb923c,
+    #fde047,
+    #4ade80,
+    #3b82f6,
+    #9333ea
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rainbow-ring {
+  background-image: linear-gradient(
+    to right,
+    #ef4444,
+    #facc15,
+    #4ade80,
+    #22d3ee,
+    #9333ea
+  );
+}
+
 /* focus visibility for accessibility */
 a:focus-visible,
 button:focus-visible {

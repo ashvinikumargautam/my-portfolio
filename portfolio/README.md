@@ -11,14 +11,17 @@ portfolio/
 ├─ vite.config.js
 ├─ tailwind.config.js
 ├─ postcss.config.js
+├─ public/
+│  ├─ profile.jpg           # Hero profile photo
+│  └─ resume.pdf            # Downloadable resume PDF
 ├─ src/
 │  ├─ main.jsx              # React entry point
-│  ├─ App.jsx                # Assembles all sections
-│  ├─ index.css              # Tailwind + custom utilities (reveal, hover cards)
+│  ├─ App.jsx               # Assembles all sections
+│  ├─ index.css             # Tailwind + custom utilities (reveal, hover cards)
 │  ├─ data/
-│  │  └─ resumeData.js       # All resume content (single source of truth)
+│  │  └─ resumeData.js      # All resume content (single source of truth)
 │  ├─ hooks/
-│  │  └─ useReveal.js        # IntersectionObserver scroll-reveal hook
+│  │  └─ useReveal.js       # IntersectionObserver scroll-reveal hook
 │  └─ components/
 │     ├─ BackgroundAnimation.jsx  # Ambient canvas node/network animation
 │     ├─ Reveal.jsx               # Scroll-reveal wrapper component
@@ -30,6 +33,7 @@ portfolio/
 │     ├─ Projects.jsx
 │     ├─ Education.jsx
 │     ├─ Certifications.jsx
+│     ├─ Achievements.jsx
 │     ├─ Contact.jsx
 │     └─ Footer.jsx
 ```
@@ -51,13 +55,14 @@ npm run preview
 ```
 
 The production build is output to `dist/` and can be deployed to any static host
-(Netlify, Vercel, Cloudflare Pages, Render, GitHub Pages).
+(Netlify, Vercel, Cloudflare Pages, Render, GitHub Pages). When deploying from
+this monorepo root, set the **Root Directory** to `portfolio`.
 
 ## Editing content
 
 All resume text lives in `src/data/resumeData.js` — update your summary, skills,
-experience, projects, education, and certifications there; every section
-re-renders automatically.
+experience, projects, education, certifications, and achievements there; every
+section re-renders automatically.
 
 ## Notes
 

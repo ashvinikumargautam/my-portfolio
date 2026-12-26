@@ -6,12 +6,18 @@ import { useEffect, useRef, useState } from 'react'
  * Used to drive the `.reveal` CSS class (opacity/translate transition).
  */
 export default function useReveal(options = {}) {
+  const { threshold = 0.08, rootMargin = '0px 0px -40px 0px', root = null } = options
   const ref = useRef(null)
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
     const node = ref.current
     if (!node) return
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setVisible(true)
+      return
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -20,12 +26,12 @@ export default function useReveal(options = {}) {
           observer.unobserve(node)
         }
       },
-      { threshold: 0.15, rootMargin: '0px 0px -60px 0px', ...options }
+      { threshold, rootMargin, root }
     )
 
     observer.observe(node)
     return () => observer.disconnect()
-  }, [])
+  }, [threshold, rootMargin, root])
 
   return [ref, visible]
 }
