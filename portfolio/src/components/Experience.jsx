@@ -26,6 +26,18 @@ export default function Experience() {
                     </li>
                   ))}
                 </ul>
+                {job.link && (
+                  <div className="mt-5 border-t border-line pt-4">
+                    <a
+                      href={job.link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono text-xs text-amber transition-colors hover:text-paper"
+                    >
+                      {job.link.label} ↗
+                    </a>
+                  </div>
+                )}
               </div>
             </Reveal>
           ))}

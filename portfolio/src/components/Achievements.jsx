@@ -28,6 +28,18 @@ export default function Achievements() {
                 </div>
 
                 <p className="mt-2 text-sm text-muted">{item.detail}</p>
+                {item.link && (
+                  <div className="mt-4">
+                    <a
+                      href={item.link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono text-xs text-teal transition-colors hover:text-paper"
+                    >
+                      {item.link.label} ↗
+                    </a>
+                  </div>
+                )}
               </article>
             </Reveal>
           ))}

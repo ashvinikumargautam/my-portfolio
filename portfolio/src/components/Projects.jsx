@@ -28,7 +28,15 @@ export default function Projects() {
               <Reveal key={project.title} delay={(i % 2) * 90}>
                 <article className="data-card flex h-full flex-col rounded-2xl p-7">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="font-display text-xl text-paper">{project.title}</h3>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="font-display text-xl text-paper">{project.title}</h3>
+                      {project.live && (
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-teal/40 bg-teal/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-teal">
+                          <span className="h-1.5 w-1.5 rounded-full bg-teal" />
+                          Live
+                        </span>
+                      )}
+                    </div>
                     {project.period && (
                       <span className="shrink-0 font-mono text-[11px] text-amber">
                         {project.period}

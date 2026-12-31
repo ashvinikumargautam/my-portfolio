@@ -58,6 +58,18 @@ export default function Education() {
                     </li>
                   ))}
                 </ul>
+                {item.link && (
+                  <div className="mt-5 border-t border-line pt-4">
+                    <a
+                      href={item.link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono text-xs text-amber transition-colors hover:text-paper"
+                    >
+                      {item.link.label} ↗
+                    </a>
+                  </div>
+                )}
               </div>
             </Reveal>
           ))}

@@ -56,7 +56,17 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 className="rounded-full border border-line px-6 py-3 text-sm text-paper transition-colors hover:border-teal/60"
               >
-                GitHub
+                GitHub ↗
+              </a>
+            )}
+            {profile.agensi && (
+              <a
+                href={profile.agensi}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-line px-6 py-3 text-sm text-paper transition-colors hover:border-teal/60"
+              >
+                Agensi.io ↗
               </a>
             )}
           </div>
